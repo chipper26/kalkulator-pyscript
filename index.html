@@ -3,101 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator PyScript SI</title>
+    <title>Kalkulator Python SI</title>
     <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css" />
     <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
     <style>
-        body {
-            font-family: sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background-color: #f4f4f4;
-            margin: 0;
-        }
-        .container {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-        input {
-            width: 80px;
-            padding: 10px;
-            margin: 5px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1em;
-            text-align: center;
-        }
-        button {
-            padding: 10px 20px;
-            margin: 5px;
-            border: none;
-            border-radius: 5px;
-            background-color: #4CAF50;
-            color: white;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        button:hover {
-            background-color: #45a049;
-        }
-        #result {
-            margin-top: 20px;
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #333;
-        }
+        body { font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #eef2f3; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 320px; }
+        input { width: 60px; padding: 10px; margin: 10px 5px; border: 2px solid #ddd; border-radius: 8px; font-size: 1.1rem; text-align: center; }
+        .btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+        button { padding: 12px; border: none; border-radius: 8px; background: #42b983; color: white; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #338a62; transform: translateY(-2px); }
+        #result-box { margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; border-left: 5px solid #42b983; }
+        #result { font-size: 1.5rem; color: #2c3e50; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Kalkulator PyScript SI</h1>
-        <input type="number" id="num1" value="0">
-        <input type="number" id="num2" value="0">
-        <br>
-        <button py-click="add()">Tambah</button>
-        <button py-click="subtract()">Kurang</button>
-        <button py-click="multiply()">Kali</button>
-        <button py-click="divide()">Bagi</button>
-        
-        <p>Hasil: <span id="result">0</span></p>
 
-        <py-script>
-import js
-
-def add():
-    num1 = float(js.document.getElementById('num1').value)
-    num2 = float(js.document.getElementById('num2').value)
-    res = num1 + num2
-    js.document.getElementById('result').innerText = res
-
-def subtract():
-    num1 = float(js.document.getElementById('num1').value)
-    num2 = float(js.document.getElementById('num2').value)
-    res = num1 - num2
-    js.document.getElementById('result').innerText = res
-
-def multiply():
-    num1 = float(js.document.getElementById('num1').value)
-    num2 = float(js.document.getElementById('num2').value)
-    res = num1 * num2
-    js.document.getElementById('result').innerText = res
-
-def divide():
-    num1 = float(js.document.getElementById('num1').value)
-    num2 = float(js.document.getElementById('num2').value)
-    if num2 == 0:
-        res = "Tidak bisa dibagi nol!"
-    else:
-        res = num1 / num2
-    js.document.getElementById('result').innerText = res
-        </py-script>
+<div class="card">
+    <h2>🧮 Kalkulator SI</h2>
+    <input type="number" id="num1" placeholder="0">
+    <input type="number" id="num2" placeholder="0">
+    
+    <div class="btn-grid">
+        <button id="btn-add">Tambah (+)</button>
+        <button id="btn-sub">Kurang (-)</button>
+        <button id="btn-mul">Kali (×)</button>
+        <button id="btn-div">Bagi (÷)</button>
     </div>
+
+    <div id="result-box">
+        <span>Hasil:</span><br>
+        <strong id="result">0</strong>
+    </div>
+</div>
+
+<script type="py">
+    from pyscript import when
+    from js import document
+
+    @when("click", "#btn-add")
+    def tambah(event):
+        proses_hitung("+")
+
+    @when("click", "#btn-sub")
+    def kurang(event):
+        proses_hitung("-")
+
+    @when("click", "#btn-mul")
+    def kali(event):
+        proses_hitung("*")
+
+    @when("click", "#btn-div")
+    def bagi(event):
+        proses_hitung("/")
+
+    def proses_hitung(operator):
+        try:
+            # Mengambil nilai dari input HTML menggunakan library 'js'
+            val1 = float(document.getElementById('num1').value)
+            val2 = float(document.getElementById('num2').value)
+            
+            if operator == "+": hasil = val1 + val2
+            elif operator == "-": hasil = val1 - val2
+            elif operator == "*": hasil = val1 * val2
+            elif operator == "/": 
+                hasil = val1 / val2 if val2 != 0 else "Error: Bagi 0"
+            
+            # Menampilkan hasil ke elemen HTML
+            document.getElementById('result').innerText = str(hasil)
+        except Exception as e:
+            document.getElementById('result').innerText = "Input Salah!"
+</script>
+
 </body>
 </html>
